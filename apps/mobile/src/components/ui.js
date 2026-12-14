@@ -150,8 +150,8 @@ export const Row = ({ children, style }) => <View style={[s.row, style]}>{childr
 
 export const s = StyleSheet.create({
   screen: { padding: 16, paddingBottom: 40 },
-  h1: { fontSize: 26, fontWeight: '600', color: colors.ink, marginBottom: 4, letterSpacing: -0.3 },
-  h2: { fontSize: 18, fontWeight: '600', color: colors.ink, marginTop: 24, marginBottom: 8 },
+  h1: { fontSize: 22, fontWeight: '600', color: colors.ink, marginBottom: 4, letterSpacing: -0.2 },
+  h2: { fontSize: 16, fontWeight: '600', color: colors.ink, marginTop: 24, marginBottom: 8 },
   muted: { color: colors.muted },
   btn: { minHeight: touchMin, justifyContent: 'center', backgroundColor: colors.steel, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.steel },
   btnGhost: { backgroundColor: colors.surface, borderColor: colors.line },
