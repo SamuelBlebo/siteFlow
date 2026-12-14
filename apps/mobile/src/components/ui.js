@@ -133,9 +133,16 @@ export const ErrorText = ({ children }) => (children ? <Text style={s.err} acces
 export const Notice = ({ children }) => <View style={s.notice}><Text style={{ color: colors.ok, fontWeight: '500' }}>{children}</Text></View>;
 
 export function Pill({ kind = 'ok', children }) {
-  const map = { ok: [colors.sunk, colors.ink], bad: [colors.badbg, colors.bad], warn: [colors.warnbg, colors.warn], sample: [colors.brassSoft, colors.warn] };
+  // Status pills are tinted and outlined, with a dot (ok green, warn amber, bad red)
+  const map = { ok: [colors.okbg, colors.ok], bad: [colors.badbg, colors.bad], warn: [colors.warnbg, colors.warn], sample: [colors.brassSoft, colors.warn] };
   const [bg, fg] = map[kind];
-  return <View style={[s.pill, { backgroundColor: bg }]}><Text style={{ color: fg, fontWeight: '500', fontSize: 11.5 }}>{children}</Text></View>;
+  const dot = kind !== 'sample';
+  return (
+    <View style={[s.pill, { backgroundColor: bg, borderColor: dot ? `${fg}4D` : colors.brass, borderStyle: dot ? 'solid' : 'dashed' }]}>
+      {dot && <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: fg }} />}
+      <Text style={{ color: fg, fontWeight: '500', fontSize: 12 }}>{children}</Text>
+    </View>
+  );
 }
 
 export const Card = ({ children, style }) => <View style={[s.card, style]}>{children}</View>;
@@ -146,19 +153,19 @@ export const s = StyleSheet.create({
   h1: { fontSize: 22, fontWeight: '600', color: colors.ink, marginBottom: 4, letterSpacing: -0.2 },
   h2: { fontSize: 16, fontWeight: '600', color: colors.ink, marginTop: 24, marginBottom: 8 },
   muted: { color: colors.muted },
-  btn: { minHeight: touchMin, justifyContent: 'center', backgroundColor: colors.steel, borderRadius: 8, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.steel },
-  btnGhost: { backgroundColor: 'transparent' },
+  btn: { minHeight: touchMin, justifyContent: 'center', backgroundColor: colors.steel, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.steel },
+  btnGhost: { backgroundColor: colors.surface, borderColor: colors.line },
   btnText: { color: '#fff', fontWeight: '600', fontSize: 15 },
   label: { fontWeight: '500', fontSize: 13, color: colors.muted, marginBottom: 6 },
-  input: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 8, padding: 12, fontSize: 15, color: colors.ink },
+  input: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 10, padding: 12, fontSize: 15, color: colors.ink },
   hint: { color: colors.muted, fontSize: 13, marginTop: 4 },
-  chip: { minHeight: touchMin - 4, justifyContent: 'center', borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, borderRadius: 8, paddingVertical: 8, paddingHorizontal: 14, marginRight: 8 },
+  chip: { minHeight: touchMin - 4, justifyContent: 'center', borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 14, marginRight: 8 },
   err: { backgroundColor: colors.badbg, color: colors.bad, padding: 12, borderRadius: 8, marginBottom: 12, fontWeight: '500' },
   notice: { backgroundColor: colors.okbg, padding: 12, borderRadius: 8, marginBottom: 12 },
-  pill: { borderRadius: 6, paddingVertical: 2, paddingHorizontal: 8 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 6, paddingVertical: 2, paddingHorizontal: 8 },
   banner: { padding: 12, borderRadius: 8, marginBottom: 12 },
-  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 12 },
+  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, borderRadius: 14 },
   loading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingVertical: 32 },
-  empty: { borderWidth: 1, borderStyle: 'dashed', borderColor: colors.line, borderRadius: 12, padding: 16 },
+  empty: { borderWidth: 1, borderStyle: 'dashed', borderColor: colors.line, borderRadius: 14, padding: 16 },
   row: { minHeight: touchMin, flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 14, borderTopWidth: 1, borderTopColor: colors.line, gap: 12 },
 });
