@@ -30,7 +30,7 @@ const readIcons = () => { try { return localStorage.getItem(ICONS_KEY) === '1'; 
 const saveIcons = (on) => { try { localStorage.setItem(ICONS_KEY, on ? '1' : '0'); } catch { /* private window: this session only */ } };
 const TABLET = '(min-width: 640px) and (max-width: 1023px)';
 
-// The app shell: a white sidebar that stays put (company, menu in groups, projects), and beside
+// The app shell: a white sidebar that stays put (company and menu), and beside
 // it the top bar (with you, top right) and the page. On phones the sidebar gives way to a bottom bar of icons, like a phone app.
 export default function Layout() {
   const { user, cid, profile, role, can, companies, switchCompany, viewAs } = useAuth();
@@ -119,8 +119,6 @@ export default function Layout() {
         ))}
         <nav className="snav" aria-label="Main">
           {items.map((i) => <NavLink key={i.key} to={i.to} className={lit(i.key)} title={i.label}><Icon name={i.icon} /><span className="snav-t">{i.label}</span></NavLink>)}
-          {(all ? !!open.length : !!(profile?.siteIds || []).length) && <span className="lbl">Projects</span>}
-          {projectLinks}
           {settings && <NavLink to={settings.to} className={lit('settings')} title={settings.label}><Icon name={settings.icon} /><span className="snav-t">{settings.label}</span></NavLink>}
         </nav>
       </aside>
